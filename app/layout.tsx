@@ -15,7 +15,7 @@ const spaceGrotesk = Space_Grotesk({
 
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-sans",
   display: "swap",
 });
@@ -49,7 +49,7 @@ export default function RootLayout({
     >
       <body
         id="top"
-        className="min-h-full flex flex-col bg-obsidian text-bone font-body"
+        className="min-h-full flex flex-col bg-paper text-ink font-body"
       >
         <MotionConfig reducedMotion="user">
           <Nav />

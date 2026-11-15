@@ -1,52 +1,62 @@
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
+import { GridBg } from "@/components/GridBg";
 
+const cell = "bg-ink px-7 pb-9 pt-8";
+const figure =
+  "whitespace-nowrap font-display text-[clamp(40px,4vw,60px)] font-medium leading-none tracking-[-0.035em]";
+const unit = "text-[0.42em] font-normal tracking-normal text-white/65";
+const caption =
+  "mt-4 font-mono text-[12px] uppercase tracking-[0.08em] text-white/65";
+
+// The one dark band on the page. These three figures are illustrative until
+// the partners supply measured ones — the label below must stay until then.
 export function ProofBand() {
   return (
-    <Reveal
-      as="section"
-      className="mb-[clamp(8px,2vw,24px)] rounded-[20px] border border-bone/[0.1] bg-card px-[clamp(28px,4vw,52px)] py-[clamp(34px,4vw,52px)]"
-    >
-      <div className="mb-[30px] font-mono text-[13px] tracking-[0.2em] text-amber">
-        WHAT STRUCTURE IS WORTH
+    <section className="relative overflow-hidden bg-ink text-white">
+      <div aria-hidden="true" className="absolute inset-0">
+        <GridBg color="#ffffff" opacity={0.06} />
       </div>
-
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-px overflow-hidden rounded-[14px] border border-bone/[0.08] bg-bone/[0.08]">
-        <div className="bg-obsidian px-[26px] pb-8 pt-[30px]">
-          <div className="font-display text-[clamp(40px,5vw,60px)] font-semibold leading-none tracking-[-0.03em] text-bone">
-            ~<CountUp to={11} from={0} />{" "}
-            <span className="text-[0.5em] font-medium text-[#8f8b80]">hrs</span>
+      <div
+        aria-hidden="true"
+        className="absolute -right-[8%] -top-[45%] h-[560px] w-[560px] rounded-full bg-amber/20 blur-[120px]"
+      />
+      <Reveal className="lx-container relative py-[clamp(64px,8vw,112px)]">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <div className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-amber">
+              What structure is worth
+            </div>
+            <h2 className="lx-h2 mt-4 max-w-[20ch]">
+              Less noise shows up as time, simplicity and speed.
+            </h2>
           </div>
-          <div className="mt-3.5 font-mono text-[12px] tracking-[0.06em] text-[#8f8b80]">
-            RETURNED / PERSON / WEEK
-          </div>
+          <p className="m-0 font-mono text-[11.5px] uppercase tracking-[0.08em] text-white/65">
+            Illustrative engagement outcomes
+          </p>
         </div>
 
-        <div className="bg-obsidian px-[26px] pb-8 pt-[30px]">
-          <div className="font-display text-[clamp(40px,5vw,60px)] font-semibold leading-none tracking-[-0.03em] text-bone">
-            <CountUp to={1} from={9} />{" "}
-            <span className="text-[0.5em] font-medium text-[#8f8b80]">
-              system
-            </span>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-[18px] border border-white/10 bg-white/10 lg:grid-cols-3">
+          <div className={cell}>
+            <div className={figure}>
+              ~<CountUp to={11} from={0} /> <span className={unit}>hrs</span>
+            </div>
+            <div className={caption}>Returned / person / week</div>
           </div>
-          <div className="mt-3.5 font-mono text-[12px] tracking-[0.06em] text-[#8f8b80]">
-            FROM 9 DISCONNECTED TOOLS
+          <div className={cell}>
+            <div className={figure}>
+              <CountUp to={1} from={9} /> <span className={unit}>system</span>
+            </div>
+            <div className={caption}>From 9 disconnected tools</div>
+          </div>
+          <div className={cell}>
+            <div className={figure}>
+              Days<span className="text-amber"> → </span>hrs
+            </div>
+            <div className={caption}>Time-to-service, measured</div>
           </div>
         </div>
-
-        <div className="bg-obsidian px-[26px] pb-8 pt-[30px]">
-          <div className="font-display text-[clamp(40px,5vw,60px)] font-semibold leading-none tracking-[-0.03em] text-bone">
-            Days<span className="text-amber"> → </span>hrs
-          </div>
-          <div className="mt-3.5 font-mono text-[12px] tracking-[0.06em] text-[#8f8b80]">
-            TIME-TO-SERVICE, MEASURED
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-[18px] font-mono text-[11.5px] tracking-[0.04em] text-[#6b6862]">
-        ILLUSTRATIVE ENGAGEMENT OUTCOMES
-      </div>
-    </Reveal>
+      </Reveal>
+    </section>
   );
 }

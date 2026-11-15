@@ -17,21 +17,21 @@ export default function ContactPage() {
         <div className="mx-auto max-w-2xl px-6 pb-24 pt-16 sm:pb-32 sm:pt-24">
           <FadeUp
             as="p"
-            className="font-mono text-xs uppercase tracking-[0.2em] text-steel-text"
+            className="font-mono text-xs uppercase tracking-[0.2em] text-slate"
           >
             Contact
           </FadeUp>
           <FadeUp
             as="h1"
             delay={0.1}
-            className="mt-4 font-display text-4xl font-medium leading-[1.05] text-bone sm:text-5xl"
+            className="mt-4 font-display text-4xl font-medium leading-[1.05] text-ink sm:text-5xl"
           >
             Tell us what you&apos;re working on.
           </FadeUp>
           <FadeUp
             as="p"
             delay={0.15}
-            className="mt-6 max-w-md text-lg text-bone/70"
+            className="mt-6 max-w-md text-lg text-ink/70"
           >
             A few lines is enough to start. We&apos;ll follow up to set up a
             call.

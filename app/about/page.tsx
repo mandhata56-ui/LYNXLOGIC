@@ -71,18 +71,18 @@ export default function AboutPage() {
   return (
     <main className="flex-1">
       {/* Intro */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 pb-20 pt-16 sm:pb-24 sm:pt-24">
+      <section className="border-b border-hairline">
+        <div className="lx-container pb-20 pt-16 sm:pb-24 sm:pt-24">
           <FadeUp
             as="p"
-            className="font-mono text-xs uppercase tracking-[0.2em] text-steel-text"
+            className="font-mono text-xs uppercase tracking-[0.2em] text-slate"
           >
             About
           </FadeUp>
           <FadeUp
             as="h1"
             delay={0.1}
-            className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.1] text-bone sm:text-5xl"
+            className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.1] text-ink sm:text-5xl"
           >
             An applied AI and IT consulting practice, built to turn
             operational noise into systems your team can run on its own.
@@ -90,7 +90,7 @@ export default function AboutPage() {
           <FadeUp
             as="p"
             delay={0.15}
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-bone/70"
+            className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70"
           >
             LynxLogic designs and builds the automation, integrations, and
             infrastructure behind day-to-day operations — for private
@@ -104,15 +104,15 @@ export default function AboutPage() {
       </section>
 
       {/* Quick facts */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-16">
+      <section className="border-b border-hairline">
+        <div className="lx-container py-16">
           <div className="grid gap-x-10 gap-y-10 sm:grid-cols-3">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <p className="font-mono text-xs uppercase tracking-[0.15em] text-steel-text">
+                <p className="font-mono text-xs uppercase tracking-[0.15em] text-slate">
                   {fact.label}
                 </p>
-                <p className="mt-3 text-lg text-bone">{fact.value}</p>
+                <p className="mt-3 text-lg text-ink">{fact.value}</p>
               </div>
             ))}
           </div>
@@ -120,12 +120,12 @@ export default function AboutPage() {
       </section>
 
       {/* Story */}
-      <section className="border-b border-line">
+      <section className="border-b border-hairline">
         <div className="mx-auto max-w-3xl px-6 py-20 sm:py-24">
-          <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+          <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
             Why LynxLogic exists
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-bone/70">
+          <p className="mt-6 text-lg leading-relaxed text-ink/70">
             LynxLogic started from a simple observation: most operations
             aren&apos;t broken, they&apos;re just obscured — buried under
             manual steps, disconnected tools, and workarounds nobody wrote
@@ -137,18 +137,18 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-20 sm:py-24">
-          <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+      <section className="border-b border-hairline">
+        <div className="lx-container py-20 sm:py-24">
+          <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
             What we believe
           </h2>
           <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2">
             {values.map((value) => (
-              <div key={value.label} className="border-t border-line pt-6">
-                <p className="font-mono text-xs uppercase tracking-[0.15em] text-steel-text">
+              <div key={value.label} className="border-t border-hairline pt-6">
+                <p className="font-mono text-xs uppercase tracking-[0.15em] text-slate">
                   {value.label}
                 </p>
-                <p className="mt-3 max-w-md text-base leading-relaxed text-bone/70">
+                <p className="mt-3 max-w-md text-base leading-relaxed text-ink/70">
                   {value.description}
                 </p>
               </div>
@@ -158,18 +158,18 @@ export default function AboutPage() {
       </section>
 
       {/* Working style */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-20 sm:py-24">
-          <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+      <section className="border-b border-hairline">
+        <div className="lx-container py-20 sm:py-24">
+          <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
             How we work
           </h2>
           <div className="mt-12 grid gap-10 sm:grid-cols-3">
             {workingStyle.map((item) => (
               <div key={item.label}>
-                <p className="font-mono text-xs uppercase tracking-[0.15em] text-steel-text">
+                <p className="font-mono text-xs uppercase tracking-[0.15em] text-slate">
                   {item.label}
                 </p>
-                <p className="mt-3 text-base leading-relaxed text-bone/70">
+                <p className="mt-3 text-base leading-relaxed text-ink/70">
                   {item.description}
                 </p>
               </div>
@@ -179,23 +179,23 @@ export default function AboutPage() {
       </section>
 
       {/* Service commitments */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-20 sm:py-24">
+      <section className="border-b border-hairline">
+        <div className="lx-container py-20 sm:py-24">
           <div className="grid gap-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-16">
             <div>
-              <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+              <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
                 What you can count on
               </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-bone/70">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">
                 Regardless of engagement size, every client gets the same
                 baseline commitments.
               </p>
             </div>
-            <ul className="divide-y divide-line border-t border-line">
+            <ul className="divide-y divide-hairline border-t border-hairline">
               {commitments.map((commitment) => (
                 <li
                   key={commitment}
-                  className="py-4 text-base text-bone/80 first:pt-0"
+                  className="py-4 text-base text-ink/80 first:pt-0"
                 >
                   {commitment}
                 </li>
@@ -207,15 +207,15 @@ export default function AboutPage() {
 
       {/* Closing CTA */}
       <section>
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-20 sm:py-24">
+        <div className="lx-container py-20 sm:py-24">
           <div className="max-w-xl">
-            <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
               Want to work with us?
             </h2>
             <div className="mt-8">
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-[4px] border border-line px-6 py-3 text-sm font-medium text-bone transition-colors hover:border-amber hover:text-amber focus-visible:border-amber focus-visible:text-amber focus-visible:outline-none"
+                className="lx-btn lx-btn-primary"
               >
                 Book a call
               </Link>

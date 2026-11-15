@@ -25,36 +25,30 @@ const steps = [
 
 export function Process() {
   return (
-    <Reveal
-      as="section"
-      id="process"
-      className="border-t border-bone/[0.08] py-[clamp(40px,6vw,80px)]"
-    >
-      <span className="font-mono text-[13px] tracking-[0.2em] text-amber">
-        PROCESS
-      </span>
-      <h2 className="mb-11 mt-3.5 max-w-[22ch] font-display text-[clamp(28px,4vw,46px)] font-semibold leading-[1.08] tracking-[-0.02em]">
-        How an engagement runs, start to finish.
-      </h2>
+    <section id="process" className="bg-mist">
+      <Reveal className="lx-container py-[clamp(64px,8vw,120px)]">
+        <div className="lx-eyebrow">Process</div>
+        <h2 className="lx-h2 mt-4 max-w-[22ch]">
+          How an engagement runs, start to finish.
+        </h2>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-px overflow-hidden rounded-[16px] border border-bone/[0.08] bg-bone/[0.08]">
-        {steps.map((st) => (
-          <div
-            key={st.no}
-            className="relative min-h-[214px] bg-obsidian px-[26px] pb-[34px] pt-[30px]"
-          >
-            <div className="mb-5 font-display text-[44px] font-bold leading-none text-[rgba(226,168,63,.28)]">
-              {st.no}
-            </div>
-            <h3 className="m-0 mb-2.5 font-display text-[19px] font-semibold">
-              {st.title}
-            </h3>
-            <p className="m-0 text-[14px] leading-[1.55] text-[#b8b3a7]">
-              {st.desc}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Reveal>
+        <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-hairline bg-hairline p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((st) => (
+            <li key={st.no} className="min-h-[230px] bg-paper px-7 pb-9 pt-8">
+              <span aria-hidden="true" className="block h-[3px] w-9 bg-amber" />
+              <div className="mt-5 font-display text-[40px] font-medium leading-none tracking-[-0.03em]">
+                {st.no}
+              </div>
+              <h3 className="m-0 mb-2.5 mt-6 font-display text-[20px] font-medium tracking-[-0.01em]">
+                {st.title}
+              </h3>
+              <p className="m-0 text-[14.5px] leading-[1.6] text-slate">
+                {st.desc}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </section>
   );
 }

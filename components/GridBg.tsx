@@ -1,27 +1,25 @@
 /**
- * Grid texture behind the Manifesto, Insights feature, and CTA blocks —
- * ported from the design's gridBg(): a 300×300 lattice, slice-scaled to fill.
+ * Fine grid texture behind the Premise, proof band and CTA blocks. Drawn with
+ * CSS gradients so the lines stay 1px at any block width.
  */
-export function GridBg({ color, opacity }: { color: string; opacity: number }) {
-  const lines = [];
-  for (let k = 0; k <= 12; k++) {
-    lines.push(
-      <line key={`v${k}`} x1={k * 25} y1={0} x2={k * 25} y2={300} stroke={color} strokeWidth={1} opacity={opacity} />
-    );
-    lines.push(
-      <line key={`h${k}`} x1={0} y1={k * 25} x2={300} y2={k * 25} stroke={color} strokeWidth={1} opacity={opacity} />
-    );
-  }
+export function GridBg({
+  color,
+  opacity,
+  size = 64,
+}: {
+  color: string;
+  opacity: number;
+  size?: number;
+}) {
   return (
-    <svg
-      viewBox="0 0 300 300"
-      preserveAspectRatio="xMidYMid slice"
-      width="100%"
-      height="100%"
-      style={{ display: "block" }}
+    <div
       aria-hidden="true"
-    >
-      {lines}
-    </svg>
+      className="h-full w-full"
+      style={{
+        opacity,
+        backgroundImage: `linear-gradient(${color} 1px, transparent 1px), linear-gradient(90deg, ${color} 1px, transparent 1px)`,
+        backgroundSize: `${size}px ${size}px`,
+      }}
+    />
   );
 }

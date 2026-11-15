@@ -47,7 +47,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <p className="font-mono text-sm text-steel-text" role="status">
+      <p className="font-mono text-sm text-slate" role="status">
         Message sent. We&apos;ll get back to you shortly.
       </p>
     );
@@ -70,7 +70,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor="name"
-          className="font-mono text-xs uppercase tracking-[0.15em] text-steel-text"
+          className="font-mono text-xs uppercase tracking-[0.15em] text-slate"
         >
           Name
         </label>
@@ -80,14 +80,14 @@ export function ContactForm() {
           type="text"
           required
           autoComplete="name"
-          className="border-b border-line bg-transparent py-3 text-base text-bone outline-none transition-colors focus:border-amber"
+          className="border-b border-slate/70 bg-transparent py-3 text-base text-ink outline-none transition-colors focus:border-ink"
         />
       </div>
 
       <div className="flex flex-col gap-2">
         <label
           htmlFor="email"
-          className="font-mono text-xs uppercase tracking-[0.15em] text-steel-text"
+          className="font-mono text-xs uppercase tracking-[0.15em] text-slate"
         >
           Email
         </label>
@@ -97,14 +97,14 @@ export function ContactForm() {
           type="email"
           required
           autoComplete="email"
-          className="border-b border-line bg-transparent py-3 text-base text-bone outline-none transition-colors focus:border-amber"
+          className="border-b border-slate/70 bg-transparent py-3 text-base text-ink outline-none transition-colors focus:border-ink"
         />
       </div>
 
       <div className="flex flex-col gap-2">
         <label
           htmlFor="message"
-          className="font-mono text-xs uppercase tracking-[0.15em] text-steel-text"
+          className="font-mono text-xs uppercase tracking-[0.15em] text-slate"
         >
           Message
         </label>
@@ -113,12 +113,12 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
-          className="resize-none border-b border-line bg-transparent py-3 text-base text-bone outline-none transition-colors focus:border-amber"
+          className="resize-none border-b border-slate/70 bg-transparent py-3 text-base text-ink outline-none transition-colors focus:border-ink"
         />
       </div>
 
       {error && (
-        <p className="font-mono text-sm text-amber" role="alert">
+        <p className="font-mono text-sm text-amber-deep" role="alert">
           {error}
         </p>
       )}
@@ -126,7 +126,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex w-fit items-center rounded-[4px] border border-line px-6 py-3 text-sm font-medium text-bone transition-colors hover:border-amber hover:text-amber focus-visible:border-amber focus-visible:text-amber focus-visible:outline-none disabled:opacity-50"
+        className="lx-btn lx-btn-primary w-fit disabled:opacity-50"
       >
         {status === "submitting" ? "Sending…" : "Send message"}
       </button>

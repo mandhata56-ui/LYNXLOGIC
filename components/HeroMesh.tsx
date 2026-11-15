@@ -2,12 +2,28 @@
 
 import { useEffect, useRef } from "react";
 
+type RGB = [number, number, number];
+
+// Palette for the mesh on the light hero: slate lines that sharpen to navy as
+// the field resolves into structure, with amber "signal" points.
+const SLATE: RGB = [74, 85, 120];
+const NAVY: RGB = [15, 27, 61];
+const SIGNAL: RGB = [214, 142, 30]; // amber, deepened to hold up on white
+const CORAL: RGB = [255, 122, 89];
+
+const mix = (a: RGB, b: RGB, t: number): RGB => [
+  Math.round(a[0] + (b[0] - a[0]) * t),
+  Math.round(a[1] + (b[1] - a[1]) * t),
+  Math.round(a[2] + (b[2] - a[2]) * t),
+];
+const rgba = (c: RGB, a: number) =>
+  "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a.toFixed(3) + ")";
+
 /**
- * Ambient network mesh behind the hero headline — ported from the LynxLogic
- * Home design. A jittered grid of nodes joined by hair-thin lines cycles
- * slowly between noise and structure, drifts left, fades out toward the
- * headline, reacts to the cursor, and runs an amber "signal" sweep. ~9% of
- * nodes are amber accents that gently twinkle.
+ * Ambient network mesh behind the hero headline. A jittered grid of nodes
+ * joined by hair-thin lines cycles slowly between noise and structure,
+ * drifts left, fades out toward the headline, reacts to the cursor, and runs
+ * an amber "signal" sweep. ~9% of nodes are amber accents that gently twinkle.
  *
  * Renders a single static frame if the user prefers reduced motion.
  */
@@ -141,7 +157,8 @@ export function HeroMesh({ className }: { className?: string }) {
         n.sweep = Math.max(0, 1 - Math.abs(n.x - sweepX) / 90);
       }
 
-      ctx.lineWidth = 0.7;
+      const base = mix(SLATE, NAVY, order * 0.7);
+      ctx.lineWidth = 0.8;
       for (const [a, b] of edges) {
         const na = nodes[a];
         const nb = nodes[b];
@@ -153,13 +170,8 @@ export function HeroMesh({ className }: { className?: string }) {
           (na.sweep || 0) * 0.7,
           (nb.sweep || 0) * 0.7
         );
-        const lit = 0.13 + order * 0.3 + boost * 0.5;
-        const warm = Math.min(1, order + boost);
-        const r = Math.round(150 + warm * 76);
-        const g2 = Math.round(146 + warm * 22);
-        const bl = Math.round(136 - warm * 73);
-        ctx.strokeStyle =
-          "rgba(" + r + "," + g2 + "," + bl + "," + (lit * f).toFixed(3) + ")";
+        const alpha = 0.1 + order * 0.16 + boost * 0.45;
+        ctx.strokeStyle = rgba(mix(base, SIGNAL, Math.min(1, boost)), alpha * f);
         ctx.beginPath();
         ctx.moveTo(na.x, na.y);
         ctx.lineTo(nb.x, nb.y);
@@ -172,23 +184,20 @@ export function HeroMesh({ className }: { className?: string }) {
         const hot = Math.max(n.near || 0, n.sweep || 0);
         if (n.amber || hot > 0.35) {
           const tw = 0.55 + 0.45 * Math.sin(t * n.tws + n.ph);
-          const a = Math.max(n.amber ? 0.9 * tw : 0, hot);
+          const a = Math.max(n.amber ? 0.95 * tw : 0, hot);
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 2.1 + hot * 1.4, 0, 6.2832);
-          ctx.fillStyle = "rgba(226,168,63," + (a * f).toFixed(3) + ")";
+          ctx.arc(n.x, n.y, 6 + hot * 6, 0, 6.2832);
+          ctx.fillStyle = rgba(CORAL, 0.16 * f * a);
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 5.5 + hot * 6, 0, 6.2832);
-          ctx.fillStyle =
-            "rgba(226,168,63," +
-            (0.1 * f * Math.max(n.amber ? tw : 0, hot)).toFixed(3) +
-            ")";
+          ctx.arc(n.x, n.y, 2.3 + hot * 1.4, 0, 6.2832);
+          ctx.fillStyle = rgba(SIGNAL, a * f);
           ctx.fill();
         } else {
-          const b = 0.38 + (n.near || 0) * 0.4 + (n.sweep || 0) * 0.3;
+          const b = 0.34 + (n.near || 0) * 0.4 + (n.sweep || 0) * 0.3;
           ctx.beginPath();
           ctx.arc(n.x, n.y, 1.4, 0, 6.2832);
-          ctx.fillStyle = "rgba(200,196,186," + (b * f).toFixed(3) + ")";
+          ctx.fillStyle = rgba(SLATE, b * f);
           ctx.fill();
         }
       }

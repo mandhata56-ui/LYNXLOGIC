@@ -19,7 +19,7 @@ const anim = (name: string, dur: string, delay = "0s", mode = ""): CSSProperties
 export function GlyphFlow() {
   return (
     <svg className="lx-g" width={40} height={40} viewBox="0 0 40 40" fill="none">
-      <line x1={4} y1={20} x2={36} y2={20} stroke="rgba(226,168,63,.28)" strokeWidth={1} />
+      <line x1={4} y1={20} x2={36} y2={20} stroke="rgba(143,90,0,.35)" strokeWidth={1} />
       {[0, 1, 2].map((i) => (
         <circle
           key={i}
@@ -56,7 +56,7 @@ export function GlyphConverge() {
         <path
           key={i}
           d={`M${x} ${y} L30 20`}
-          stroke="rgba(226,168,63,.55)"
+          stroke="rgba(143,90,0,.55)"
           strokeWidth={1.2}
           strokeDasharray={34}
           strokeDashoffset={34}
@@ -64,7 +64,7 @@ export function GlyphConverge() {
         />
       ))}
       {src.map(([x, y], i) => (
-        <circle key={`c${i}`} cx={x} cy={y} r={2} fill="rgba(200,196,186,.7)" />
+        <circle key={`c${i}`} cx={x} cy={y} r={2} fill="rgba(74,85,120,.6)" />
       ))}
       <circle cx={32} cy={20} r={3.6} fill={AMBER} style={anim("lx-pulse", "2s")} />
     </svg>
@@ -83,7 +83,7 @@ export function GlyphResolve() {
           cx={8 + i * 12}
           cy={8 + j * 12}
           r={2.2}
-          fill={idx % 4 === 0 ? AMBER : "rgba(200,196,186,.75)"}
+          fill={idx % 4 === 0 ? AMBER : "rgba(74,85,120,.6)"}
           style={anim("lx-tw", "2.6s", `${idx * 0.18}s`)}
         />
       );

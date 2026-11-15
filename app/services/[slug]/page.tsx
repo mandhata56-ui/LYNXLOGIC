@@ -40,11 +40,11 @@ export default async function ServicePage({
   return (
     <main className="flex-1">
       {/* Intro */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 pb-20 pt-16 sm:pb-24 sm:pt-24">
+      <section className="border-b border-hairline">
+        <div className="lx-container pb-20 pt-16 sm:pb-24 sm:pt-24">
           <Link
             href="/#services"
-            className="font-mono text-xs uppercase tracking-[0.15em] text-steel-text transition-colors hover:text-bone focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
+            className="font-mono text-xs uppercase tracking-[0.15em] text-slate transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
           >
             ← Services
           </Link>
@@ -52,7 +52,7 @@ export default async function ServicePage({
           <FadeUp
             as="p"
             delay={0.05}
-            className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-steel-text"
+            className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-slate"
           >
             Services
           </FadeUp>
@@ -60,7 +60,7 @@ export default async function ServicePage({
           <FadeUp
             as="h1"
             delay={0.1}
-            className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.05] text-bone sm:text-6xl"
+            className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.05] text-ink sm:text-6xl"
           >
             {service.title}
           </FadeUp>
@@ -68,7 +68,7 @@ export default async function ServicePage({
           <FadeUp
             as="p"
             delay={0.15}
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-bone/70"
+            className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70"
           >
             {service.overview ?? service.summary}
           </FadeUp>
@@ -76,7 +76,7 @@ export default async function ServicePage({
           <div className="mt-10">
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-[4px] border border-line px-6 py-3 text-sm font-medium text-bone transition-colors hover:border-amber hover:text-amber focus-visible:border-amber focus-visible:text-amber focus-visible:outline-none"
+              className="lx-btn lx-btn-primary"
             >
               Book a call
             </Link>
@@ -86,16 +86,16 @@ export default async function ServicePage({
 
       {/* What this covers */}
       {service.covers && (
-        <section className="border-b border-line">
-          <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-20 sm:py-24">
-            <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+        <section className="border-b border-hairline">
+          <div className="lx-container py-20 sm:py-24">
+            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
               What this covers
             </h2>
-            <ul className="mt-12 divide-y divide-line border-t border-line">
+            <ul className="mt-12 divide-y divide-hairline border-t border-hairline">
               {service.covers.map((item) => (
                 <li
                   key={item}
-                  className="py-4 text-base text-bone/80 first:pt-0"
+                  className="py-4 text-base text-ink/80 first:pt-0"
                 >
                   {item}
                 </li>
@@ -107,18 +107,18 @@ export default async function ServicePage({
 
       {/* Who this is for */}
       {service.whoFor && (
-        <section className="border-b border-line">
-          <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-20 sm:py-24">
+        <section className="border-b border-hairline">
+          <div className="lx-container py-20 sm:py-24">
             <div className="max-w-2xl">
-              <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+              <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
                 Who this is for
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-bone/70">
+              <p className="mt-4 text-lg leading-relaxed text-ink/70">
                 {service.whoFor}
               </p>
               <Link
                 href="/#process"
-                className="mt-6 inline-flex items-center font-mono text-xs uppercase tracking-[0.15em] text-steel-text transition-colors hover:text-bone focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
+                className="mt-6 inline-flex items-center font-mono text-xs uppercase tracking-[0.15em] text-slate transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
               >
                 See how an engagement runs →
               </Link>
@@ -129,15 +129,15 @@ export default async function ServicePage({
 
       {/* Closing CTA */}
       <section>
-        <div className="mx-auto max-w-[1920px] px-6 sm:px-14 py-20 sm:py-24">
+        <div className="lx-container py-20 sm:py-24">
           <div className="max-w-xl">
-            <h2 className="font-display text-2xl font-medium text-bone sm:text-3xl">
+            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
               Want to talk about your process?
             </h2>
             <div className="mt-8">
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-[4px] border border-line px-6 py-3 text-sm font-medium text-bone transition-colors hover:border-amber hover:text-amber focus-visible:border-amber focus-visible:text-amber focus-visible:outline-none"
+                className="lx-btn lx-btn-primary"
               >
                 Book a call
               </Link>

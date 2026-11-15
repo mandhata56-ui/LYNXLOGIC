@@ -12,8 +12,6 @@ interface Service {
   tagline: string;
   desc: string;
   points: string[];
-  metric: string;
-  metricLabel: string;
 }
 
 const services: Service[] = [
@@ -29,8 +27,6 @@ const services: Service[] = [
       "Built on the tools your team already uses, not a parallel system",
       "Human checkpoints where accuracy actually matters",
     ],
-    metric: "~11 hrs",
-    metricLabel: "RETURNED / PERSON / WEEK",
   },
   {
     no: "02",
@@ -44,8 +40,6 @@ const services: Service[] = [
       "Vendor sprawl consolidated into a system you can reason about",
       "A migration path, not a rewrite",
     ],
-    metric: "9 → 1",
-    metricLabel: "TOOLS TO ONE SYSTEM OF RECORD",
   },
   {
     no: "03",
@@ -60,72 +54,81 @@ const services: Service[] = [
       "Citizen-facing workflows that cut wait times",
       "Procurement-ready documentation and handover",
     ],
-    metric: "Days → hrs",
-    metricLabel: "TIME-TO-SERVICE, MEASURED",
   },
 ];
 
 export function Services() {
   return (
-    <Reveal as="section" id="services" className="pb-[clamp(56px,7vw,96px)]">
-      <span className="font-mono text-[13px] tracking-[0.2em] text-amber">
-        SERVICES
-      </span>
-      <h2 className="mb-3 mt-3.5 max-w-[20ch] font-display text-[clamp(28px,4vw,46px)] font-semibold leading-[1.08] tracking-[-0.02em]">
-        Three ways we bring structure to the noise.
-      </h2>
-      <p className="m-0 mb-11 max-w-[60ch] text-[17px] text-[#b8b3a7]">
-        Most engagements start with the first two. The public-sector practice is
-        new for 2026.
-      </p>
+    <section id="services">
+      <Reveal className="lx-container py-[clamp(64px,8vw,120px)]">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <div className="lx-eyebrow">Services</div>
+            <h2 className="lx-h2 mt-4 max-w-[18ch]">
+              Three ways we bring structure to the noise.
+            </h2>
+          </div>
+          <p className="m-0 max-w-[40ch] text-[17px] leading-[1.55] text-slate">
+            Most engagements start with the first two. The public-sector
+            practice is new for 2026.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[18px]">
-        {services.map((svc) => (
-          <Link
-            key={svc.no}
-            href={`/services/${svc.slug}`}
-            className="group flex min-h-[400px] flex-col rounded-[16px] border border-bone/[0.1] bg-card px-7 pb-8 pt-[30px] transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[5px] hover:border-[rgba(226,168,63,.55)] hover:bg-[#171a17] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
-          >
-            <div className="mb-5 h-10">{svc.glyph}</div>
-            <div className="mb-6 flex items-center justify-between">
-              <span className="font-mono text-[13px] text-amber">{svc.no}</span>
-              {svc.badge && (
-                <span className="rounded-full bg-amber px-[9px] py-1 font-mono text-[11px] tracking-[0.08em] text-obsidian">
-                  {svc.badge}
-                </span>
-              )}
-            </div>
-            <h3 className="m-0 mb-1.5 font-display text-[23px] font-semibold tracking-[-0.01em]">
-              {svc.title}
-            </h3>
-            <div className="m-0 mb-4 font-display text-[16px] font-medium text-amber">
-              {svc.tagline}
-            </div>
-            <p className="m-0 mb-5 text-[15px] leading-[1.6] text-[#b8b3a7]">
-              {svc.desc}
-            </p>
-            <ul className="m-0 mb-[22px] flex list-none flex-col gap-[11px] p-0">
-              {svc.points.map((pt) => (
-                <li
-                  key={pt}
-                  className="flex gap-2.5 text-[14px] leading-[1.5] text-[#d6d2c8]"
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {services.map((svc) => (
+            <Link
+              key={svc.no}
+              href={`/services/${svc.slug}`}
+              className="group flex min-h-[420px] flex-col rounded-[20px] border border-hairline bg-paper p-8 transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1.5 hover:border-ink/25 hover:shadow-[0_28px_60px_-30px_rgba(15,27,61,.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            >
+              <div className="flex items-center justify-between">
+                <div className="h-10">{svc.glyph}</div>
+                {svc.badge && (
+                  <span className="rounded-full bg-amber px-2.5 py-1 font-mono text-[11px] tracking-[0.08em] text-ink">
+                    {svc.badge}
+                  </span>
+                )}
+              </div>
+              <div className="mt-7 font-mono text-[13px] text-amber-deep">
+                {svc.no}
+              </div>
+              <h3 className="m-0 mt-2 font-display text-[25px] font-medium tracking-[-0.015em]">
+                {svc.title}
+              </h3>
+              <div className="mt-1.5 font-display text-[16px] font-medium text-amber-deep">
+                {svc.tagline}
+              </div>
+              <p className="m-0 mt-4 text-[15px] leading-[1.6] text-slate">
+                {svc.desc}
+              </p>
+              <ul className="m-0 mb-6 mt-5 flex list-none flex-col gap-[11px] p-0">
+                {svc.points.map((pt) => (
+                  <li
+                    key={pt}
+                    className="flex gap-2.5 text-[14px] leading-[1.5] text-ink/85"
+                  >
+                    <span aria-hidden="true" className="flex-none text-amber-deep">
+                      —
+                    </span>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              {/* Outcome numbers appear once, in the proof band, where they
+                  carry their "illustrative" label. */}
+              <div className="mt-auto flex items-center justify-between border-t border-hairline pt-5 text-[14px] font-semibold">
+                <span>Explore this service</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
                 >
-                  <span className="flex-none text-amber">—</span>
-                  {pt}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto flex items-baseline gap-2.5 border-t border-bone/[0.1] pt-4">
-              <span className="font-display text-[22px] font-semibold text-bone">
-                {svc.metric}
-              </span>
-              <span className="font-mono text-[11px] tracking-[0.06em] text-[#8f8b80]">
-                {svc.metricLabel}
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </Reveal>
+                  →
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </Reveal>
+    </section>
   );
 }

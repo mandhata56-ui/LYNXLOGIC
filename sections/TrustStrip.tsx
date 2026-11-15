@@ -1,21 +1,31 @@
 const industries = [
-  "HEALTHCARE",
-  "MINING",
-  "PUBLIC SECTOR",
-  "LOGISTICS",
-  "FINANCE",
+  "Healthcare",
+  "Mining",
+  "Public sector",
+  "Logistics",
+  "Finance",
 ];
 
+// Industries only for now. Client logos go here once we have permission to
+// show them — never placeholder or invented logos.
 export function TrustStrip() {
   return (
-    <div className="flex flex-wrap items-center gap-[clamp(18px,3.5vw,52px)] border-t border-bone/[0.08] pb-[clamp(52px,6vw,84px)] pt-[22px] font-mono text-[12.5px] tracking-[0.06em] text-[#7f7b70]">
-      <span className="text-[#b8b3a7]">TRUSTED BY OPERATORS IN</span>
-      {industries.map((name, i) => (
-        <span key={name} className="contents">
-          {i > 0 && <span aria-hidden="true">·</span>}
-          <span>{name}</span>
-        </span>
-      ))}
+    <div className="border-y border-hairline">
+      <div className="lx-container flex flex-wrap items-center gap-x-[clamp(16px,3vw,44px)] gap-y-3 py-6 font-mono text-[12.5px] uppercase tracking-[0.08em] text-slate">
+        <span className="text-ink">Built for operators in</span>
+        {industries.map((name) => (
+          <span
+            key={name}
+            className="inline-flex items-center gap-2.5 whitespace-nowrap"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-amber"
+            />
+            {name}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

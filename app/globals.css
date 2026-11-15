@@ -1,29 +1,120 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Warm monochrome + amber palette, synchronized to the homepage design. No blue. */
-  --color-obsidian: #0c0e0d; /* ink — base canvas */
-  --color-card: #131614; /* raised card surface on ink */
-  --color-amber: #e2a83f; /* signal — primary accent, CTAs, eyebrows */
-  --color-amber-deep: #a97a1e; /* amber on paper (Manifesto eyebrow) for contrast */
-  --color-steel: #6e6a60; /* warm-neutral structure — borders, nodes, lines, icons */
-  --color-steel-text: #b8b3a7; /* warm-neutral body/label text */
-  --color-bone: #e9e6dd; /* paper — primary text on ink; Manifesto/Process bg */
-  --color-line: #23241f; /* warm hairline borders / dividers */
+  /* Light palette: white page, navy text, amber as the one brand colour. */
+  --color-paper: #ffffff; /* page background */
+  --color-mist: #f4f6fb; /* alternate sections and cards */
+  --color-ink: #0f1b3d; /* navy — headlines, body, dark band, footer */
+  --color-slate: #4a5578; /* supporting text (7.3:1 on white) */
+  --color-amber: #e2a83f; /* signature — logo dot, main button, highlights. Never text on white (2.1:1). */
+  --color-amber-deep: #8f5a00; /* small labels on white (5.8:1) */
+  --color-coral: #ff7a59; /* hero glow only */
+  --color-hairline: #e3e7f0; /* borders and dividers */
 
-  /* Type roles — synchronized to the hero */
+  /* Type roles */
   --font-display: var(--font-space-grotesk);
   --font-body: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);
 }
 
 html {
-  background: var(--color-obsidian);
+  background: var(--color-paper);
 }
 
 body {
-  background: var(--color-obsidian);
-  color: var(--color-bone);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* Keep anchored sections clear of the sticky nav. */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+@layer components {
+  /* Shared content width for every page. */
+  .lx-container {
+    width: 100%;
+    max-width: 1536px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  .lx-eyebrow {
+    font-family: var(--font-plex-mono), monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-amber-deep);
+  }
+
+  .lx-h2 {
+    font-family: var(--font-space-grotesk), sans-serif;
+    font-weight: 500;
+    font-size: clamp(30px, 3.8vw, 52px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  /* Amber highlighter stroke under a word. */
+  .lx-mark {
+    background-image: linear-gradient(
+      transparent 64%,
+      rgb(226 168 63 / 0.6) 64%,
+      rgb(226 168 63 / 0.6) 93%,
+      transparent 93%
+    );
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .lx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 15px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .lx-btn:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .lx-btn-primary {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+  .lx-btn-primary:hover {
+    background: #edb957;
+  }
+  .lx-btn-secondary {
+    border: 1px solid rgb(15 27 61 / 0.28);
+    color: var(--color-ink);
+  }
+  .lx-btn-secondary:hover {
+    border-color: var(--color-ink);
+    background: rgb(15 27 61 / 0.04);
+  }
+  .lx-btn-dark {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+  .lx-btn-dark:hover {
+    background: #1d2c5a;
+  }
 }
 
 /*
@@ -57,9 +148,9 @@ body {
 }
 
 /*
- * Homepage design motion — ported from the LynxLogic Home design.
- * Hero headline rise, animated service glyphs, and the scroll-reveal used
- * by most homepage sections. All gated behind prefers-reduced-motion.
+ * Homepage motion: hero headline rise, animated service glyphs, the hero
+ * glow drift, and the scroll-reveal used by most sections. All gated behind
+ * prefers-reduced-motion.
  */
 @keyframes lx-rise {
   from {
@@ -109,6 +200,15 @@ body {
     stroke-dashoffset: 0;
   }
 }
+@keyframes lx-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4%, 5%) scale(1.08);
+  }
+}
 
 /* Animated glyphs transform about their own centre. */
 .lx-g * {
@@ -118,6 +218,29 @@ body {
 
 .animate-rise {
   animation: lx-rise 0.7s ease both;
+}
+
+/* Soft amber + coral glow behind the hero mesh. */
+.lx-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+.lx-glow-amber {
+  width: min(46vw, 760px);
+  height: min(46vw, 760px);
+  right: -6vw;
+  top: -12vw;
+  background: rgb(226 168 63 / 0.4);
+  animation: lx-drift 18s ease-in-out infinite;
+}
+.lx-glow-coral {
+  width: min(34vw, 560px);
+  height: min(34vw, 560px);
+  right: 18vw;
+  top: 22%;
+  background: rgb(255 122 89 / 0.2);
+  animation: lx-drift 23s ease-in-out infinite reverse;
 }
 
 /* Scroll-reveal: hidden until the Reveal client component adds .is-in. */
@@ -140,6 +263,9 @@ body {
   .lx-g * {
     animation: none !important;
   }
+  .lx-glow {
+    animation: none;
+  }
   .lx-reveal {
     opacity: 1;
     transform: none;
@@ -148,12 +274,12 @@ body {
 }
 
 /*
- * Footer brand watermark — a giant, ghosted "LynxLogic" with a brushed-metal
- * gradient clipped to the letterforms, an amber-lit lower edge, and a slow
- * light sheen sweeping across it. Synced to the site palette.
+ * Footer brand watermark — a giant, ghosted "LynxLogic" on the navy footer:
+ * a metallic gradient clipped to the letterforms, an amber-lit lower edge,
+ * and a slow light sheen sweeping across it.
  */
 .lx-watermark {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 700;
   font-size: clamp(88px, 18vw, 360px);
   line-height: 1;
@@ -163,16 +289,16 @@ body {
     linear-gradient(
       100deg,
       transparent 38%,
-      rgba(244, 241, 234, 0.42) 50%,
+      rgba(255, 255, 255, 0.45) 50%,
       transparent 62%
     ),
     linear-gradient(
       180deg,
-      rgba(233, 230, 221, 0.24) 0%,
-      rgba(180, 179, 167, 0.14) 32%,
-      rgba(226, 168, 63, 0.28) 58%,
-      rgba(226, 168, 63, 0.12) 80%,
-      rgba(233, 230, 221, 0.06) 100%
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(170, 182, 214, 0.13) 32%,
+      rgba(226, 168, 63, 0.32) 58%,
+      rgba(226, 168, 63, 0.13) 80%,
+      rgba(255, 255, 255, 0.05) 100%
     );
   background-size:
     220% 100%,

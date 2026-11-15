@@ -1,13 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
 
 const links = [
   { href: "/#services", label: "Services" },
+  { href: "/#industries", label: "Industries" },
   { href: "/#why", label: "Why us" },
   { href: "/#process", label: "Process" },
 ];
+
+const linkClass =
+  "text-slate transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper";
 
 export function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -22,30 +27,23 @@ export function Nav() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-bone/[0.08] bg-obsidian/[0.72] backdrop-blur-[14px]">
-      <div className="mx-auto flex h-[88px] w-full max-w-[1536px] items-center justify-between px-[clamp(20px,5vw,64px)]">
-        <a
+    <header className="sticky top-0 z-40 border-b border-hairline bg-paper/80 backdrop-blur-[14px]">
+      <div className="lx-container flex h-[80px] items-center justify-between">
+        <Link
           href="/#top"
-          className="flex items-center gap-[11px] font-display text-[19px] font-semibold tracking-[-0.01em] text-bone focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
+          className="flex items-center gap-[11px] font-display text-[19px] font-semibold tracking-[-0.01em] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
         >
           <LogoMark size={28} blink />
           LynxLogic
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-[clamp(16px,2.6vw,34px)] text-[15px] sm:flex">
+        <nav className="hidden items-center gap-[clamp(16px,2.6vw,34px)] text-[15px] md:flex">
           {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[#b8b3a7] transition-colors hover:text-amber focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
-            >
+            <a key={link.href} href={link.href} className={linkClass}>
               {link.label}
             </a>
           ))}
-          <a
-            href="/contact"
-            className="whitespace-nowrap rounded-full border border-bone/20 px-[18px] py-[9px] text-bone transition-colors hover:border-amber hover:text-amber focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
-          >
+          <a href="/contact" className="lx-btn lx-btn-dark px-[18px] py-[11px] text-[14px]">
             Book a call →
           </a>
         </nav>
@@ -56,7 +54,7 @@ export function Nav() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           onClick={() => setMobileOpen((open) => !open)}
-          className="flex h-9 w-9 items-center justify-center text-bone focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber sm:hidden"
+          className="flex h-10 w-10 items-center justify-center text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink md:hidden"
         >
           <span className="sr-only">Toggle menu</span>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -70,17 +68,14 @@ export function Nav() {
       </div>
 
       {mobileOpen && (
-        <nav
-          id="mobile-nav"
-          className="border-t border-bone/[0.08] bg-obsidian px-[clamp(20px,5vw,64px)] py-6 sm:hidden"
-        >
-          <div className="flex flex-col gap-5">
+        <nav id="mobile-nav" className="border-t border-hairline bg-paper md:hidden">
+          <div className="lx-container flex flex-col gap-5 py-6 text-[16px]">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-[15px] text-[#b8b3a7] transition-colors hover:text-amber focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
+                className={linkClass}
               >
                 {link.label}
               </a>
@@ -88,7 +83,7 @@ export function Nav() {
             <a
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex w-fit whitespace-nowrap rounded-full border border-bone/20 px-[18px] py-[9px] text-bone transition-colors hover:border-amber hover:text-amber focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber"
+              className="lx-btn lx-btn-dark w-fit px-[18px] py-[11px] text-[14px]"
             >
               Book a call →
             </a>

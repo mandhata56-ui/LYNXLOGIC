@@ -25,8 +25,8 @@ export function CountUp({ to, from = 0, duration = 1500 }: CountUpProps) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReduced) {
-      setValue(to);
-      return;
+      const id = window.setTimeout(() => setValue(to), 0);
+      return () => window.clearTimeout(id);
     }
 
     let raf = 0;
